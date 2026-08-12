@@ -1,0 +1,72 @@
+# Lavalink yapılandırması — docs/05-ses-kalitesi.md § 4.
+#
+# Buradaki değerler kalite bütçesinin doğrudan karşılığıdır; keyfi değildir.
+# Değiştirmeden önce ilgili bölümü okuyun.
+
+server:
+  port: 2333
+  address: 0.0.0.0
+
+lavalink:
+  server:
+    password: "${LAVALINK_SERVER_PASSWORD:youshallnotpass}"
+
+    # ── Kalite ────────────────────────────────────────────────────────────
+    # Varsayılanların hepsi tavanda değil; müzikte fark duyulur.
+    opusEncodingQuality: 10        # 0-10
+    resamplingQuality: HIGH        # LOW | MEDIUM | HIGH
+    # Kaynak → 48 kHz → tek Opus encode. Ara kayıplı format üretilmez.
+
+    # ── Akış kararlılığı ──────────────────────────────────────────────────
+    bufferDurationMs: 400          # underrun'a karşı; gecikmeyi bir miktar artırır
+    frameBufferDurationMs: 5000    # ağ dalgalanmasına tampon
+    useSeekGhosting: true          # seek sırasında kesintisiz his
+    nonAllocatingFrameBuffer: true # GC baskısı ↓ → mikro-kesinti ↓
+
+    # Sync Engine drift'i bu güncellemelerden okur; 1 sn'den seyrek olursa
+    # 1500 ms eşiği anlamını yitirir (docs/03-mimari.md § "Sync Engine").
+    playerUpdateInterval: 1
+
+    trackStuckThresholdMs: 10000
+
+    # ── Kaynaklar ─────────────────────────────────────────────────────────
+    # Varsayılan olarak yalnızca güvenli küme açık: yerel dosyalar ve HTTP.
+    # Diğerleri operatörün açık tercihidir ve hukuki sorumluluk operatöre
+    # aittir (docs/04-ses-kaynagi-ve-hukuk.md).
+    sources:
+      local: true
+      http: true
+      youtube: false
+      soundcloud: false
+      bandcamp: false
+      twitch: false
+      vimeo: false
+      nico: false
+
+    filters:
+      volume: true
+      equalizer: true
+      # Kaliteyi bozan filtreler açık ama opt-in; kullanınca kart rozeti düşer.
+      timescale: true
+      karaoke: false
+      tremolo: false
+      vibrato: false
+      distortion: false
+      rotation: false
+      channelMix: false
+      lowPass: false
+
+plugins:
+  # LavaSrc: Spotify/Apple/Deezer *metadata* çözümlemesi. Ses akışı sağlamaz —
+  # sağlayamaz da (docs/04 § 1). Sync Mode'un ISRC'yi buradan alması beklenir.
+  # LavaLyrics: /sozler komutu için zaman damgalı sözler.
+  #
+  # Sürümler Faz 0'da DAVE destekli Lavalink sürümüyle birlikte pinlenecek.
+  # dependencies:
+  #   - dependency: "com.github.topi314.lavasrc:lavasrc-plugin:x.y.z"
+  #   - dependency: "com.github.topi314.lavalyrics:lavalyrics-plugin:x.y.z"
+
+logging:
+  level:
+    root: INFO
+    lavalink: INFO

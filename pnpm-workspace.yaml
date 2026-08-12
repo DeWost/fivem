@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# vitest'in derleyicisi; onaylanmazsa test koşucusu çalışmaz
+onlyBuiltDependencies:
+  - esbuild

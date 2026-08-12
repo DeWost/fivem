@@ -18,7 +18,15 @@ Cadence bir "link at, çalsın" botu değil. Spotify'da **ne dinlediğini** okur
 
 ## Durum
 
-**Faz 0 — tasarım ve iskelet.** Bu repo şu an bir vizyon dokümanı ve derlenen bir monorepo iskeletidir. Çalışan bir bot **değildir**; canlı oynatma henüz doğrulanmamıştır. Ne yapılacağı ve neden öyle yapılacağı `docs/` altında yazılıdır.
+**Faz 0 — tasarım ve iskelet.** Bu repo şu an bir vizyon dokümanı ve derlenen bir monorepo iskeletidir. Ne yapılacağı ve neden öyle yapılacağı `docs/` altında yazılıdır.
+
+| | |
+|---|---|
+| ✅ Çalışıyor | Kuyruk (event-sourced), player state machine, Sync drift denetleyicisi, ISRC eşleştirme motoru, env doğrulama, kart render'ı — **88 test geçiyor**, `pnpm typecheck` temiz |
+| 🚧 İskelet | Lavalink adaptörü, slash komut işleyicileri, Spotify istemcisi — arayüzler ve sınırlar gerçek, gövdeler `TODO(Faz N)` |
+| ❌ Doğrulanmadı | **Canlı oynatma.** Bot token'ı, Spotify kimlik bilgileri ve gerçek bir Discord sunucusu olmadan ses testi yapılamaz; Faz 0'ın "ses çıkıyor" kriteri kendi ortamında doğrulanmalı |
+
+Kart tasarımını hemen görmek için: `pnpm --filter @cadence/renderer render:sample` → `packages/renderer/out/`
 
 ## Üç sütun
 
@@ -55,12 +63,15 @@ TypeScript (ESM, Node 22) · discord.js v14 + Components V2 · Lavalink v4 + Lav
 ## Quickstart
 
 ```bash
-cp .env.example .env         # anahtarları doldur
-docker compose -f infra/docker-compose.yml up -d   # lavalink + postgres + redis
 pnpm install
-pnpm typecheck
+pnpm typecheck && pnpm test                        # 88 test
+
+cp .env.example .env                               # anahtarları doldur
+docker compose -f infra/docker-compose.yml up -d   # lavalink + postgres + redis
 pnpm dev
 ```
+
+Gereksinimler: Node 22+, pnpm 10+, Docker.
 
 ## Yasal not
 

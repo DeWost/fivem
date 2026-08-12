@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@cadence/config": ["../../packages/config/src/index.ts"],
+      "@cadence/core": ["../../packages/core/src/index.ts"],
+      "@cadence/db": ["../../packages/db/src/index.ts"],
+      "@cadence/renderer": ["../../packages/renderer/src/index.ts"],
+      "@cadence/sources": ["../../packages/sources/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*"]
+}

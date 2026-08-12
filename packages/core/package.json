@@ -1,0 +1,21 @@
+{
+  "name": "@cadence/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kuyruk, player state machine ve olay tipleri — saf, bağımlılıksız",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

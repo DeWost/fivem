@@ -108,7 +108,10 @@ Container (accent = kapaktan çıkarılan renk)
 
 ## 7. Uygulama notları
 
-- Bileşenler `packages/renderer/src/cards/` altında JSX; Satori'nin desteklediği CSS alt kümesiyle sınırlı (flexbox var, grid yok; `box-shadow` sınırlı).
+- Bileşen ağacı `packages/renderer/src/now-playing.ts` içinde, küçük bir `h()` yardımcısıyla düz nesne olarak kuruluyor — böylece paket JSX derleyici yapılandırması taşımıyor ve ağaç doğrudan test edilebiliyor.
+- Satori'nin desteklediği CSS alt kümesiyle sınırlıyız: flexbox var, grid yok; `box-shadow` sınırlı. **Tek satıra kırpma için `lineClamp` yeterli değil** — flex kutularında sarmayı engellemiyor; güvenilir yol `whiteSpace: nowrap` + `overflow: hidden` + `textOverflow: ellipsis` üçlüsü (`CLAMP_ONE_LINE`). Bu olmadan uzun başlıklar kartı aşağı taşırıyor.
+- Metin taşıran her iki yarının da (alt satırdaki uyarı ve "sıradaki") `flexShrink: 1` + `minWidth: 0` alması gerekiyor, aksi halde üst üste biniyorlar.
 - Fontlar depoya gömülmez, `packages/renderer/assets/fonts/` altına indirilir ve `.gitignore`'dadır; kurulum betiği çeker.
-- Blur, Satori'de değil **resvg öncesi** ayrı bir görüntü işleme adımında uygulanır (`sharp`), çünkü Satori filter desteği kısıtlıdır.
-- Render **worker thread**'de çalışır; ana event loop bloklanmaz.
+- Blur, Satori'de değil **resvg öncesi** ayrı bir görüntü işleme adımında uygulanacak (`sharp`), çünkü Satori filter desteği kısıtlı. *Faz 1'de eklenecek — mevcut iskelette kapak yer tutucu çiziliyor.*
+- Render **worker thread**'de çalışacak; ana event loop bloklanmaz. *Faz 1.*
+- Kart tasarımını gerçekten görmek için: `pnpm --filter @cadence/renderer render:sample` → `packages/renderer/out/`. Ölçülen süreler: soğuk render ~190 ms (font ayrıştırma dahil), ısınmış ~85–125 ms.

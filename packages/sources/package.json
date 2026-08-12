@@ -1,0 +1,24 @@
+{
+  "name": "@cadence/sources",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SourceProvider arayüzü, ISRC tabanlı eşleştirme motoru ve kaynak sağlayıcıları",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cadence/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+# renderer kurulum betiğiyle indirilir, depoda tutulmaz (bkz. ADR 0002)
+packages/renderer/assets/fonts/
+
+# render çıktıları
+*.local.png
+out/
+
+# lavalink çalışma zamanı
+infra/lavalink/plugins/
+infra/lavalink/logs/
+
+.DS_Store
+*.log

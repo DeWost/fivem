@@ -1,0 +1,69 @@
+name: cadence
+
+services:
+  # DAVE/E2EE destekli sürüme pinlenmelidir — 2 Mart 2026'dan beri Discord ses
+  # kanallarında uçtan uca şifreleme zorunlu ve desteklemeyen sürümler sesten
+  # düşüyor. Faz 0'ın ilk işi bu imaj + istemci sürümünün birlikte çalıştığını
+  # doğrulamaktır (docs/adr/0001-lavalink-vs-discordjs-voice.md).
+  lavalink:
+    image: ghcr.io/lavalink-devs/lavalink:4
+    container_name: cadence-lavalink
+    restart: unless-stopped
+    environment:
+      # GC duraklamaları müzik akışında duyulabilir; ZGC bunu eşiğin altına indirir.
+      JAVA_TOOL_OPTIONS: "-Xmx1G -XX:+UseZGC"
+      SERVER_PORT: "2333"
+      LAVALINK_SERVER_PASSWORD: "${LAVALINK_PASSWORD:-youshallnotpass}"
+    volumes:
+      - ./lavalink/application.yml:/opt/Lavalink/application.yml:ro
+      - lavalink-plugins:/opt/Lavalink/plugins
+      # Yerel kütüphane senaryosu için müzik dizinini bağlayın (Senaryo B):
+      # - ../music:/music:ro
+    ports:
+      - "127.0.0.1:2333:2333"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -H \"Authorization: ${LAVALINK_PASSWORD:-youshallnotpass}\" http://localhost:2333/version || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: cadence-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cadence
+      POSTGRES_PASSWORD: cadence
+      POSTGRES_DB: cadence
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cadence -d cadence"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: cadence-redis
+    restart: unless-stopped
+    # Kuyruk anlık görüntüsü ve Lavalink session id'si burada yaşar; restart'ta
+    # oynatmanın kesilmemesi için kalıcılık açık.
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  lavalink-plugins:
+  postgres-data:
+  redis-data:

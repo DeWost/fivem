@@ -1,0 +1,25 @@
+{
+  "name": "@cadence/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ortam değişkeni şeması ve doğrulaması",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}
